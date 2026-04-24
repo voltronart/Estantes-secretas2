@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Livro I | Natureza</title>
+    <link rel="stylesheet" href="/css/book1.css" />
+</head>
+<body class="book1-page">
+
+    <div class="nature-bg"></div>
+    <div class="nature-overlay"></div>
+
+    <main class="book1-container">
+        <header class="book1-header">
+            <a href="../index.html" class="back-link">← Voltar à estante</a>
+            <div class="book-badge">Livro I</div>
+        </header>
+
+        <section class="hero-section">
+            <p class="chapter-label">Universo da Natureza</p>
+            <h1>O jardim só se abre para quem entende o ciclo.</h1>
+            <p class="hero-text">
+                Diante de você, três forças silenciosas guardam a passagem.
+                Escolha a ordem correta e permita que a vida floresça.
+            </p>
+        </section>
+
+        <section class="puzzle-panel">
+            <div class="puzzle-text-box">
+                <h2>Enigma</h2>
+                <p>
+                    “Antes da flor, existe o começo.  
+                    Antes da sombra, existe o crescimento.  
+                    Antes do descanso, existe o florescer.”
+                </p>
+                <p class="hint">
+                    Dica: pense no ciclo natural da vida.
+                </p>
+            </div>
+
+            <div class="choices-area">
+                <button class="nature-choice" data-value="semente">
+                    <span class="choice-icon">🌱</span>
+                    <span class="choice-name">Semente</span>
+                </button>
+
+                <button class="nature-choice" data-value="arvore">
+                    <span class="choice-icon">🌳</span>
+                    <span class="choice-name">Árvore</span>
+                </button>
+
+                <button class="nature-choice" data-value="flor">
+                    <span class="choice-icon">🌸</span>
+                    <span class="choice-name">Flor</span>
+                </button>
+            </div>
+
+            <div class="selected-sequence">
+                <h3>Sua sequência</h3>
+                <div class="sequence-slots" id="sequenceSlots">
+                    <div class="slot">?</div>
+                    <div class="slot">?</div>
+                    <div class="slot">?</div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="checkAnswerButton" class="action-btn primary-btn">
+                        Confirmar sequência
+                    </button>
+                    <button id="resetSequenceButton" class="action-btn secondary-btn">
+                        Limpar
+                    </button>
+                </div>
+            </div>
+
+            <div class="feedback-box" id="feedbackBox">
+                Escolha os três elementos na ordem correta.
+            </div>
+        </section>
+
+        <section class="reward-panel hidden" id="rewardPanel">
+            <div class="reward-card">
+                <p class="reward-label">Livro concluído</p>
+                <h2>O jardim reconheceu você.</h2>
+                <p>
+                    O primeiro caminho foi aberto. Guarde este fragmento com cuidado:
+                </p>
+
+                <div class="secret-code-box">
+                    <span id="book1Code">VERDE</span>
+                </div>
+
+                <p class="reward-note">
+                    Esse fragmento será importante para desbloquear o segredo final.
+                </p>
+
+                <div class="reward-actions">
+                    <a href="../index.html" class="return-btn">Voltar para a estante</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="../js/transitions.js"></script>
+
+    <script src="/js/progress.js"></script>
+    <script src="/js/book1.js"></script>
+<script src="/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Livro III | Maré do Abrigo</title>
+    <link rel="stylesheet" href="/css/book3.css" />
+</head>
+<body class="book3-page">
+
+    <div class="peace-bg"></div>
+    <div class="peace-overlay"></div>
+
+    <main class="book3-container">
+        <header class="book3-header">
+            <a href="../index.html" class="back-link">← Voltar à estante</a>
+            <div class="book-badge">Livro III</div>
+        </header>
+
+        <section class="hero-section">
+            <p class="chapter-label">Universo da Paz</p>
+            <h1>No meio da areia, da noite e do mar, o coração ainda procura um lugar seguro.</h1>
+            <p class="hero-text">
+                Nem toda paz nasce do silêncio. Às vezes, ela nasce depois da rua,
+                da fome, do vento e da travessia. Encontre o caminho até o abrigo.
+            </p>
+        </section>
+
+        <section class="puzzle-panel">
+            <div class="story-box">
+                <h2>Enigma da Travessia</h2>
+                <p>
+                    “Primeiro, a noite cobre tudo. <br>
+                    Depois, os pés encaram a areia. <br>
+                    Em seguida, o mar chama para dentro. <br>
+                    Só então a paz encontra abrigo.”
+                </p>
+                <p class="hint">
+                    Toque nos símbolos na ordem em que a travessia acontece.
+                </p>
+            </div>
+
+            <div class="symbols-grid" id="symbolsGrid">
+                <button class="symbol-card" data-value="vento" type="button">
+                    <span class="symbol-icon">🜁</span>
+                    <span class="symbol-name">Vento</span>
+                </button>
+
+                <button class="symbol-card" data-value="noite" type="button">
+                    <span class="symbol-icon">🌙</span>
+                    <span class="symbol-name">Noite</span>
+                </button>
+
+                <button class="symbol-card" data-value="areia" type="button">
+                    <span class="symbol-icon">⏳</span>
+                    <span class="symbol-name">Areia</span>
+                </button>
+
+                <button class="symbol-card" data-value="mar" type="button">
+                    <span class="symbol-icon">🌊</span>
+                    <span class="symbol-name">Mar</span>
+                </button>
+
+                <button class="symbol-card" data-value="abrigo" type="button">
+                    <span class="symbol-icon">🏚️</span>
+                    <span class="symbol-name">Abrigo</span>
+                </button>
+
+                <button class="symbol-card" data-value="fome" type="button">
+                    <span class="symbol-icon">🔥</span>
+                    <span class="symbol-name">Fome</span>
+                </button>
+            </div>
+
+            <div class="sequence-panel">
+                <h3>Sequência da travessia</h3>
+                <div class="sequence-slots">
+                    <div class="slot" id="slot0">?</div>
+                    <div class="slot" id="slot1">?</div>
+                    <div class="slot" id="slot2">?</div>
+                    <div class="slot" id="slot3">?</div>
+                </div>
+
+                <div class="action-row">
+                    <button class="action-btn primary-btn" id="checkSequenceButton" type="button">
+                        Confirmar sequência
+                    </button>
+                    <button class="action-btn secondary-btn" id="resetSequenceButton" type="button">
+                        Limpar
+                    </button>
+                </div>
+            </div>
+
+            <div class="feedback-box" id="feedbackBox">
+                A paz não se entrega fácil. Observe a travessia com atenção.
+            </div>
+        </section>
+
+        <section class="phase-two hidden" id="phaseTwo">
+            <div class="phase-two-card">
+                <p class="phase-label">Segunda etapa</p>
+                <h2>As letras do destino apareceram</h2>
+                <p>
+                    Monte a palavra que representa o lugar onde a travessia termina.
+                </p>
+
+                <div class="letter-bank" id="letterBank">
+                    <button class="letter-tile" data-letter="B" type="button">B</button>
+                    <button class="letter-tile" data-letter="I" type="button">I</button>
+                    <button class="letter-tile" data-letter="R" type="button">R</button>
+                    <button class="letter-tile" data-letter="A" type="button">A</button>
+                    <button class="letter-tile" data-letter="G" type="button">G</button>
+                    <button class="letter-tile" data-letter="O" type="button">O</button>
+                </div>
+
+                <div class="word-build">
+                    <div class="word-slots" id="wordSlots">
+                        <div class="word-slot">_</div>
+                        <div class="word-slot">_</div>
+                        <div class="word-slot">_</div>
+                        <div class="word-slot">_</div>
+                        <div class="word-slot">_</div>
+                        <div class="word-slot">_</div>
+                    </div>
+
+                    <div class="action-row">
+                        <button class="action-btn primary-btn" id="checkWordButton" type="button">
+                            Confirmar palavra
+                        </button>
+                        <button class="action-btn secondary-btn" id="resetWordButton" type="button">
+                            Limpar palavra
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reward-panel hidden" id="rewardPanel">
+            <div class="reward-card">
+                <p class="reward-label">Livro concluído</p>
+                <h2>Você encontrou a paz depois da travessia.</h2>
+                <p>
+                    Entre o mar, a areia e a noite, ainda existe um lugar onde a alma descansa.
+                    Guarde o último fragmento:
+                </p>
+
+                <div class="secret-code-box">
+                    <span id="book3Code">ABRIGO</span>
+                </div>
+
+                <p class="reward-note">
+                    Agora os três caminhos foram compreendidos.
+                </p>
+
+                <blockquote class="final-message">
+                    “Mesmo depois do caos, ainda existe um lugar onde o coração pode repousar.”
+                </blockquote>
+
+                <div class="reward-actions">
+                    <a href="/index.html" class="return-btn">Voltar para a estante</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="../js/transitions.js"></script>
+
+    <script src="../progress.js"></script>
+    <script src="../js/book3.js"></script>
+    <script src="/js/script.js"></script>
+
+</body>
+</html>

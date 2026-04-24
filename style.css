@@ -1,0 +1,919 @@
+/*
+==============================================================================
+RESET BÁSICO
+==============================================================================
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*
+==============================================================================
+VARIÁVEIS GLOBAIS
+==============================================================================
+*/
+:root {
+    --text-main: #f5f5f5;
+    --text-soft: rgba(255, 255, 255, 0.78);
+}
+
+/*
+==============================================================================
+BODY E TEMAS
+==============================================================================
+Cada tema muda o background completo da experiência.
+==============================================================================
+*/
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    color: var(--text-main);
+    transition: background 0.8s ease, color 0.4s ease;
+}
+
+body.theme-default {
+    background:
+        radial-gradient(circle at top, rgba(42, 88, 62, 0.20), transparent 35%),
+        linear-gradient(135deg, #08110c 0%, #0d1712 45%, #050806 100%);
+}
+
+body.theme-nature {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(76, 175, 80, 0.35), transparent 25%),
+        radial-gradient(circle at 80% 25%, rgba(126, 255, 156, 0.12), transparent 22%),
+        linear-gradient(135deg, #06140a 0%, #0f2e17 38%, #1b5725 70%, #08110b 100%);
+}
+
+body.theme-discovery {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(128, 97, 255, 0.22), transparent 22%),
+        radial-gradient(circle at 80% 25%, rgba(222, 114, 255, 0.10), transparent 20%),
+        linear-gradient(135deg, #080910 0%, #151126 35%, #2c1b47 68%, #090b12 100%);
+}
+
+body.theme-peace {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(170, 235, 255, 0.18), transparent 25%),
+        radial-gradient(circle at 80% 25%, rgba(220, 250, 255, 0.10), transparent 20%),
+        linear-gradient(135deg, #08131b 0%, #113446 38%, #4f97ab 72%, #0b1720 100%);
+}
+
+body.theme-secret {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 215, 140, 0.18), transparent 24%),
+        radial-gradient(circle at 80% 25%, rgba(255, 240, 190, 0.10), transparent 22%),
+        linear-gradient(135deg, #120d07 0%, #2f2110 40%, #6d4b1f 72%, #140d08 100%);
+}
+
+/*
+==============================================================================
+ATMOSFERA
+==============================================================================
+*/
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.40), rgba(0, 0, 0, 0.60)),
+        radial-gradient(circle at center, transparent 20%, rgba(0, 0, 0, 0.30) 100%);
+}
+
+.ambient-particles {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.12) 0 2px, transparent 3px),
+        radial-gradient(circle at 30% 80%, rgba(255,255,255,0.10) 0 2px, transparent 3px),
+        radial-gradient(circle at 70% 25%, rgba(255,255,255,0.10) 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 75%, rgba(255,255,255,0.12) 0 2px, transparent 3px);
+    animation: floatingLights 8s linear infinite;
+}
+
+@keyframes floatingLights {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+/*
+==============================================================================
+LAYOUT PRINCIPAL
+==============================================================================
+*/
+.library-page {
+    position: relative;
+    z-index: 3;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 5% 60px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 55px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.68);
+    margin-bottom: 16px;
+}
+
+.title {
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    margin-bottom: 18px;
+    text-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.description {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-soft);
+}
+
+/*
+==============================================================================
+ESTANTE
+==============================================================================
+*/
+.bookshelf-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 30px 20px 10px;
+}
+
+.bookshelf {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 38px;
+    padding: 50px 30px 36px;
+    border-radius: 26px;
+    background:
+        linear-gradient(to bottom, rgba(255,255,255,0.04), rgba(255,255,255,0.015)),
+        linear-gradient(to right, rgba(36, 22, 10, 0.60), rgba(74, 45, 22, 0.55), rgba(30, 18, 10, 0.60));
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.08),
+        inset 0 -6px 16px rgba(0,0,0,0.18);
+    backdrop-filter: blur(4px);
+    transition: box-shadow 0.6s ease, transform 0.4s ease;
+}
+
+.bookshelf-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 30px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 50%;
+    filter: blur(22px);
+}
+
+body.theme-nature .bookshelf {
+    box-shadow:
+        0 22px 60px rgba(8, 65, 20, 0.35),
+        0 0 35px rgba(102, 255, 140, 0.08),
+        inset 0 1px 0 rgba(255,255,255,0.08),
+        inset 0 -6px 16px rgba(0,0,0,0.18);
+}
+
+body.theme-discovery .bookshelf {
+    box-shadow:
+        0 22px 60px rgba(36, 16, 70, 0.36),
+        0 0 35px rgba(154, 110, 255, 0.08),
+        inset 0 1px 0 rgba(255,255,255,0.08),
+        inset 0 -6px 16px rgba(0,0,0,0.18);
+}
+
+body.theme-peace .bookshelf {
+    box-shadow:
+        0 22px 60px rgba(11, 55, 78, 0.34),
+        0 0 35px rgba(172, 243, 255, 0.08),
+        inset 0 1px 0 rgba(255,255,255,0.08),
+        inset 0 -6px 16px rgba(0,0,0,0.18);
+}
+
+body.theme-secret .bookshelf {
+    box-shadow:
+        0 22px 60px rgba(89, 57, 13, 0.38),
+        0 0 35px rgba(255, 214, 132, 0.10),
+        inset 0 1px 0 rgba(255,255,255,0.08),
+        inset 0 -6px 16px rgba(0,0,0,0.18);
+}
+
+/*
+==============================================================================
+LIVROS
+==============================================================================
+*/
+.book {
+    position: relative;
+    width: 190px;
+    height: 330px;
+    border: none;
+    border-radius: 18px 12px 12px 18px;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 18px 16px 24px;
+    color: #fff;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        filter 0.35s ease,
+        opacity 0.35s ease;
+    box-shadow:
+        0 18px 30px rgba(0, 0, 0, 0.35),
+        inset 2px 0 0 rgba(255,255,255,0.18),
+        inset -2px 0 0 rgba(0,0,0,0.18);
+}
+
+.book::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255,255,255,0.18);
+    box-shadow: 2px 0 14px rgba(255,255,255,0.10);
+}
+
+.book:hover,
+.book:focus-visible,
+.book.active-touch {
+    transform: translateY(-16px) scale(1.03);
+}
+
+.book-photo {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 145px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.80);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.18),
+        0 10px 25px rgba(0,0,0,0.18);
+    overflow: hidden;
+}
+
+.book-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-glow {
+    position: absolute;
+    inset: auto 10% 18%;
+    height: 90px;
+    border-radius: 50%;
+    filter: blur(24px);
+    opacity: 0.35;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.book:hover .book-glow,
+.book:focus-visible .book-glow,
+.book.active-touch .book-glow {
+    opacity: 0.7;
+    transform: scale(1.08);
+}
+
+.book-name {
+    position: relative;
+    font-size: 1.25rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.book-essence {
+    position: relative;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.82);
+}
+
+/*
+==============================================================================
+TEMAS DOS LIVROS
+==============================================================================
+*/
+.book-nature {
+    background: linear-gradient(160deg, #4c9b57 0%, #1f5c30 45%, #0d2b16 100%);
+}
+
+.book-nature .book-glow {
+    background: rgba(104, 255, 122, 0.48);
+}
+
+.book-discovery {
+    background: linear-gradient(160deg, #4b3978 0%, #23193d 50%, #0f0d18 100%);
+}
+
+.book-discovery .book-glow {
+    background: rgba(144, 103, 255, 0.45);
+}
+
+.book-peace {
+    background: linear-gradient(160deg, #78b9c7 0%, #3c7f93 48%, #183847 100%);
+}
+
+.book-peace .book-glow {
+    background: rgba(170, 240, 255, 0.48);
+}
+
+.book-secret {
+    background: linear-gradient(160deg, #d9b071 0%, #97631f 48%, #2b1907 100%);
+}
+
+.book-secret .book-glow {
+    background: rgba(255, 216, 132, 0.55);
+}
+
+/*
+==============================================================================
+ESTADOS DOS LIVROS
+==============================================================================
+*/
+.book.is-locked {
+    filter: grayscale(1) saturate(0);
+    opacity: 0.45;
+    pointer-events: none;
+    transform: none;
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.28),
+        inset 2px 0 0 rgba(255,255,255,0.08),
+        inset -2px 0 0 rgba(0,0,0,0.18);
+}
+
+.book.is-locked .book-glow {
+    opacity: 0.08;
+}
+
+.book.is-completed {
+    outline: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+/*
+==============================================================================
+LIVRO 4 ESCONDIDO E REVELAÇÃO
+==============================================================================
+*/
+
+/*
+==============================================================================
+LIVRO 4 TOTALMENTE OCULTO
+==============================================================================
+*/
+.hidden-book {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/*
+==============================================================================
+LIVRO 4 REVELADO
+==============================================================================
+*/
+.book.book-secret.revealed {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+    filter: blur(0);
+    transform: translateY(0) scale(1) rotate(0deg);
+    animation: secretBookReveal 1.9s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/*
+==============================================================================
+AURA DO LIVRO REVELADO
+==============================================================================
+*/
+.book.book-secret.revealed::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: 24px 18px 18px 24px;
+    background: radial-gradient(circle, rgba(255,220,150,0.20), transparent 70%);
+    z-index: 0;
+    animation: secretAura 2.3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.book-secret.revealed {
+    box-shadow:
+        0 26px 55px rgba(91, 52, 8, 0.42),
+        0 0 42px rgba(255, 214, 132, 0.14),
+        inset 2px 0 0 rgba(255,255,255,0.18),
+        inset -2px 0 0 rgba(0,0,0,0.14);
+}
+
+.book-secret.revealed .book-name,
+.book-secret.revealed .book-essence,
+.book-secret.revealed .book-photo,
+.book-secret.revealed .book-glow {
+    position: relative;
+    z-index: 1;
+}
+@keyframes secretBookReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(90px) scale(0.55) rotate(-14deg);
+        filter: blur(12px);
+    }
+    22% {
+        opacity: 1;
+    }
+    45% {
+        transform: translateY(-20px) scale(1.10) rotate(4deg);
+        filter: blur(0);
+    }
+    60% {
+        transform: translateY(8px) scale(0.97) rotate(-2deg);
+    }
+    78% {
+        transform: translateY(-4px) scale(1.02) rotate(1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+@keyframes secretAura {
+    0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.55;
+    }
+    50% {
+        transform: scale(1.10);
+        opacity: 0.95;
+    }
+}
+
+/*
+==============================================================================
+MENSAGEM CINEMATOGRÁFICA DO LIVRO 4
+==============================================================================
+*/
+.secret-reveal-message {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    background:
+        radial-gradient(circle at center, rgba(255, 217, 150, 0.08), transparent 25%),
+        linear-gradient(to bottom, rgba(0,0,0,0.18), rgba(0,0,0,0.72));
+}
+
+.secret-reveal-message.active {
+    animation: revealMessageSequence 2.6s ease forwards;
+}
+
+.secret-reveal-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 214, 130, 0.22), transparent 70%);
+    filter: blur(24px);
+    opacity: 0;
+}
+
+.secret-reveal-message.active .secret-reveal-glow {
+    animation: revealGlowPulse 2.4s ease forwards;
+}
+
+.secret-reveal-subtitle {
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 0.82rem;
+    color: rgba(255, 241, 214, 0.72);
+    margin-bottom: 16px;
+    transform: translateY(12px);
+    opacity: 0;
+}
+
+.secret-reveal-title {
+    position: relative;
+    font-size: clamp(2rem, 6vw, 4.8rem);
+    color: #fff6e9;
+    text-align: center;
+    text-shadow:
+        0 14px 34px rgba(0,0,0,0.45),
+        0 0 24px rgba(255, 211, 135, 0.12);
+    transform: translateY(18px) scale(0.96);
+    opacity: 0;
+}
+
+.secret-reveal-message.active .secret-reveal-subtitle {
+    animation: revealTextSmall 2.2s ease forwards;
+}
+
+.secret-reveal-message.active .secret-reveal-title {
+    animation: revealTextMain 2.3s ease forwards;
+}
+
+body.secret-reveal-active .library-page {
+    animation: shelfShock 0.85s ease;
+}
+
+body.secret-reveal-active .bookshelf {
+    animation: shelfGlowShock 1.4s ease;
+}
+
+@keyframes revealMessageSequence {
+    0% { opacity: 0; }
+    12% { opacity: 1; }
+    78% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes revealGlowPulse {
+    0% {
+        transform: scale(0.35);
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    70% {
+        transform: scale(1.2);
+        opacity: 0.95;
+    }
+    100% {
+        transform: scale(1.45);
+        opacity: 0;
+    }
+}
+
+@keyframes revealTextSmall {
+    0%, 10% {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    22%, 72% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes revealTextMain {
+    0%, 14% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.94);
+    }
+    28%, 74% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-10px) scale(1.02);
+    }
+}
+
+@keyframes shelfShock {
+    0%   { transform: translateX(0); }
+    12%  { transform: translateX(-6px); }
+    24%  { transform: translateX(6px); }
+    36%  { transform: translateX(-4px); }
+    48%  { transform: translateX(4px); }
+    60%  { transform: translateX(-2px); }
+    72%  { transform: translateX(2px); }
+    100% { transform: translateX(0); }
+}
+
+@keyframes shelfGlowShock {
+    0% {
+        box-shadow:
+            0 20px 50px rgba(0,0,0,0.35),
+            inset 0 1px 0 rgba(255,255,255,0.08),
+            inset 0 -6px 16px rgba(0,0,0,0.18);
+    }
+    35% {
+        box-shadow:
+            0 28px 70px rgba(110, 67, 10, 0.40),
+            0 0 55px rgba(255, 214, 132, 0.14),
+            inset 0 1px 0 rgba(255,255,255,0.08),
+            inset 0 -6px 16px rgba(0,0,0,0.18);
+    }
+    100% {
+        box-shadow:
+            0 20px 50px rgba(0,0,0,0.35),
+            inset 0 1px 0 rgba(255,255,255,0.08),
+            inset 0 -6px 16px rgba(0,0,0,0.18);
+    }
+}
+
+/*
+==============================================================================
+TRANSIÇÃO ENTRE LIVROS
+==============================================================================
+*/
+.book-transition-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    background:
+        radial-gradient(circle at center, rgba(255,255,255,0.06), transparent 28%),
+        linear-gradient(135deg, rgba(0,0,0,0.18), rgba(0,0,0,0.92));
+    transition: opacity 0.35s ease;
+}
+
+.book-transition-overlay.active {
+    opacity: 1;
+}
+
+.book-transition-light {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
+    filter: blur(24px);
+    animation: transitionPulse 1.3s ease forwards;
+}
+
+.book-transition-content {
+    position: relative;
+    text-align: center;
+    transform: translateY(16px) scale(0.96);
+    opacity: 0;
+    animation: transitionTextIn 0.75s ease forwards;
+    animation-delay: 0.18s;
+}
+
+.book-transition-subtitle {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.68);
+    margin-bottom: 12px;
+}
+
+.book-transition-title {
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    color: #ffffff;
+    text-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+@keyframes transitionPulse {
+    0% {
+        transform: scale(0.35);
+        opacity: 0;
+    }
+    40% {
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.55);
+        opacity: 0.9;
+    }
+}
+
+@keyframes transitionTextIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/*
+==============================================================================
+ENTRADA SUAVE DAS PÁGINAS
+==============================================================================
+*/
+body.page-enter .library-page,
+body.page-enter .book1-container,
+body.page-enter .book2-container,
+body.page-enter .book3-container,
+body.page-enter .book4-container {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+}
+
+body.page-enter.page-enter-active .library-page,
+body.page-enter.page-enter-active .book1-container,
+body.page-enter.page-enter-active .book2-container,
+body.page-enter.page-enter-active .book3-container,
+body.page-enter.page-enter-active .book4-container {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+        opacity 0.85s ease,
+        transform 0.85s ease;
+}
+
+/*
+==============================================================================
+BOTÃO DE RESET
+==============================================================================
+*/
+.reset-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+}
+.book-transition-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(20, 20, 30, 0.92), rgba(5, 5, 10, 0.98));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.03);
+    transition: opacity 0.6s ease, visibility 0.6s ease, transform 0.6s ease;
+    z-index: 9999;
+}
+
+.book-transition-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.transition-content {
+    text-align: center;
+    color: #ffffff;
+    padding: 20px;
+    animation: transitionPulse 1.6s ease infinite;
+}
+
+.transition-subtitle {
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 12px;
+}
+
+.transition-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+@keyframes transitionPulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.75;
+    }
+    50% {
+        transform: scale(1.04);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.75;
+    }
+}
+/*
+==============================================================================
+RESPONSIVO
+==============================================================================
+*/
+@media (max-width: 980px) {
+    .bookshelf {
+        flex-wrap: wrap;
+        gap: 24px;
+        padding: 35px 20px 30px;
+    }
+
+    .book {
+        width: 170px;
+        height: 300px;
+    }
+
+    .book-photo {
+        width: 108px;
+        height: 132px;
+    }
+}
+
+@media (max-width: 600px) {
+    .library-page {
+        padding-top: 35px;
+    }
+
+    .intro {
+        margin-bottom: 35px;
+    }
+
+    .bookshelf {
+        gap: 18px;
+        padding: 25px 14px 22px;
+    }
+
+    .book {
+        width: 145px;
+        height: 260px;
+        padding-bottom: 18px;
+    }
+
+    .book-photo {
+        width: 92px;
+        height: 112px;
+        top: 20px;
+    }
+
+    .book-name {
+        font-size: 1.05rem;
+    }
+
+    .book-essence {
+        font-size: 0.82rem;
+    }
+
+    .reset-btn {
+        right: 14px;
+        bottom: 14px;
+        font-size: 0.9rem;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

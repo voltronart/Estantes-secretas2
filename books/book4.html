@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Livro IV | O Segredo Final</title>
+    <link rel="stylesheet" href="../css/book4.css" />
+</head>
+<body class="book4-page">
+
+    <div class="secret-bg"></div>
+    <div class="secret-overlay"></div>
+
+    <main class="book4-container">
+        <header class="book4-header">
+            <a href="../index.html" class="back-link">← Voltar à estante</a>
+            <div class="book-badge">Livro IV</div>
+        </header>
+
+        <section class="hero-section">
+            <p class="chapter-label">O Segredo Final</p>
+            <h1>Tudo o que foi encontrado agora precisa ser unido.</h1>
+            <p class="hero-text">
+                Os três caminhos entregaram fragmentos. Agora, escreva a chave final
+                e revele a recompensa escondida neste último livro.
+            </p>
+        </section>
+
+        <section class="secret-panel" id="secretPanel">
+            <div class="secret-card">
+                <p class="secret-label">Palavra final</p>
+                <h2>Digite a chave completa</h2>
+                <p class="secret-description">
+                    Junte os fragmentos recebidos durante a jornada.
+                </p>
+
+                <form class="secret-form" id="secretForm">
+                    <input
+                        type="text"
+                        id="secretInput"
+                        class="secret-input"
+                        placeholder="Digite a palavra..."
+                        autocomplete="off"
+                        spellcheck="false"
+                    />
+
+                    <button type="submit" class="action-btn primary-btn">
+                        Revelar segredo
+                    </button>
+                </form>
+
+                <div class="feedback-box" id="feedbackBox">
+                    O segredo aguarda pela combinação certa.
+                </div>
+            </div>
+        </section>
+
+        <section class="reward-panel hidden" id="rewardPanel">
+            <div class="reward-card">
+                <p class="reward-label">Recompensa desbloqueada</p>
+                <h2>O dado das memórias apareceu.</h2>
+                <p class="reward-description">
+                    Cada face guarda uma imagem especial. Gire o dado e explore as memórias.
+                </p>
+
+                <div class="cube-scene" id="cubeScene">
+                    <div class="memory-cube" id="memoryCube">
+                        <div class="cube-face face-front">
+                            <img src="..//images/Posicao1 (1).png" alt="Memória 1">
+                        </div>
+
+                        <div class="cube-face face-back">
+                            <img src="..//images/Posicao1 (2).png" alt="Memória 2">
+                        </div>
+
+                        <div class="cube-face face-right">
+                            <img src="..//images/Posicao1 (3).png" alt="Memória 3">
+                        </div>
+
+                        <div class="cube-face face-left">
+                            <img src="..//images/Posicao1 (4).png" alt="Memória 4">
+                        </div>
+
+                        <div class="cube-face face-top">
+                            <img src="..//images/Posicao1 (5).png" alt="Memória 5">
+                        </div>
+
+                        <div class="cube-face face-bottom">
+                            <img src="..//images/Posicao1 (6).png" alt="Memória 6">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cube-controls">
+                    <button type="button" class="action-btn secondary-btn" id="rotateLeftButton">
+                        Girar esquerda
+                    </button>
+
+                    <button type="button" class="action-btn secondary-btn" id="rotateRightButton">
+                        Girar direita
+                    </button>
+
+                    <button type="button" class="action-btn secondary-btn" id="rotateUpButton">
+                        Girar cima
+                    </button>
+
+                    <button type="button" class="action-btn secondary-btn" id="rotateDownButton">
+                        Girar baixo
+                    </button>
+                </div>
+
+                <blockquote class="final-message">
+                    “Algumas lembranças não cabem em palavras. Então elas ficaram guardadas em cada face desse segredo.”
+                </blockquote>
+
+                <div class="reward-actions">
+                    <a href="../index.html" class="return-btn">Voltar para a estante</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/transitions.js"></script>
+    <script src="../progress.js"></script>
+    <script src="../js/book4.js"></script>
+    <script src="/js/script.js"></script>
+
+</body>
+</html>

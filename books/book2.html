@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Livro II | O Sorriso Brilhante</title>
+    <link rel="stylesheet" href="/css/book2.css" />
+</head>
+<body class="book2-page">
+
+    <div class="discovery-bg"></div>
+    <div class="discovery-overlay"></div>
+
+    <main class="book2-container">
+        <header class="book2-header">
+            <a href="../index.html" class="back-link">← Voltar à estante</a>
+            <div class="book-badge">Livro II</div>
+        </header>
+
+        <section class="hero-section">
+            <p class="chapter-label">Universo da Descoberta</p>
+            <h1>Algumas luzes não se apagam. Elas vivem em um sorriso.</h1>
+            <p class="hero-text">
+                Reorganize os fragmentos da imagem e revele a luz escondida.
+            </p>
+        </section>
+
+        <section class="instructions-box">
+            <h2>Como jogar</h2>
+            <p>Toque em uma peça para selecionar.</p>
+            <p>Toque em outra peça para trocar de lugar.</p>
+            <p>Use o botão abaixo para girar a peça selecionada.</p>
+        </section>
+
+        <section class="status-bar">
+            <div class="status-item">
+                <span class="status-label">Movimentos</span>
+                <strong id="moveCounter">0</strong>
+            </div>
+
+            <div class="status-item">
+                <span class="status-label">Peças corretas</span>
+                <strong id="correctCounter">0 / 16</strong>
+            </div>
+
+            <div class="status-item">
+                <span class="status-label">Peça selecionada</span>
+                <strong id="selectedStatus">Nenhuma</strong>
+            </div>
+        </section>
+
+        <section class="puzzle-panel">
+            <div class="puzzle-board" id="puzzleBoard"></div>
+        </section>
+
+        <section class="mobile-controls">
+            <button id="rotateSelectedButton" class="action-btn primary-btn" type="button">
+                Girar peça selecionada
+            </button>
+
+            <button id="shuffleButton" class="action-btn secondary-btn" type="button">
+                Embaralhar novamente
+            </button>
+
+            <button id="hintButton" class="action-btn secondary-btn" type="button">
+                Mostrar prévia
+            </button>
+        </section>
+
+        <section class="preview-wrapper hidden" id="previewWrapper">
+            <div class="preview-card">
+                <h3>Prévia da imagem</h3>
+                <img src="/images/SaveClip.App_470988700_18257170591281958_1385576293094551293_n.jpg" alt="Prévia da foto" class="preview-image">
+            </div>
+        </section>
+
+        <section class="feedback-box" id="feedbackBox">
+            Monte a imagem e revele o sorriso brilhante.
+        </section>
+
+        <section class="reward-panel hidden" id="rewardPanel">
+            <div class="reward-card">
+                <p class="reward-label">Livro concluído</p>
+                <h2>Você revelou o brilho dela.</h2>
+                <p>
+                    Entre todos os fragmentos, uma verdade permaneceu inteira:
+                    existe um sorriso que ilumina tudo ao redor.
+                </p>
+
+                <div class="secret-code-box">
+                    <span id="book2Code">LUZ</span>
+                </div>
+
+                <p class="reward-note">
+                    Guarde esse fragmento. Ele será importante no segredo final.
+                </p>
+
+                <blockquote class="final-message">
+                    “Pra ela nunca esquecer que tem um sorriso brilhante.”
+                </blockquote>
+
+                <div class="reward-actions">
+                    <a href="../index.html" class="return-btn">Voltar para a estante</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="../js/transitions.js"></script>
+
+    <script src="/js/progress.js"></script>
+    <script src="/js/book2.js"></script>
+    <script src="/js/script.js"></script>
+
+</body>
+</html>

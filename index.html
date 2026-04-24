@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Estante dos Segredos</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-default">
+
+    <!--
+    ==========================================================================
+    CAMADAS DE ATMOSFERA
+    ==========================================================================
+    overlay = escurecimento geral
+    ambient-particles = partículas suaves para dar clima cinematográfico
+    ==========================================================================
+    -->
+    <div class="overlay"></div>
+    <div class="ambient-particles"></div>
+
+    <main class="library-page">
+        <!--
+        ======================================================================
+        BLOCO DE INTRODUÇÃO
+        ======================================================================
+        -->
+        <section class="intro">
+            <p class="subtitle">Três universos. Três chaves. Um segredo final.</p>
+            <h1 class="title">Estantes Secretas</h1>
+            <p class="description">
+                Cada livro guarda um universo único. Apenas quem atravessar os
+                três caminhos poderá despertar o quarto livro.
+            </p>
+        </section>
+
+        <!--
+        ======================================================================
+        ESTANTE
+        ======================================================================
+        Cada livro possui:
+        - id único
+        - data-theme para mudar o fundo
+        - data-book para controlar a navegação
+        ======================================================================
+        -->
+        <section class="bookshelf-wrapper">
+            <div class="bookshelf-shadow"></div>
+
+            <div class="bookshelf">
+                <!-- LIVRO 1 -->
+                <button
+                    class="book book-nature"
+                    id="book1"
+                    data-theme="theme-nature"
+                    data-book="1"
+                    aria-label="Livro 1 - Natureza"
+                    type="button"
+                >
+                    <div class="book-photo">
+                       <img src="/images/folhas.jpg" alt="" srcset="">
+                    </div>
+                    <div class="book-glow"></div>
+                    <span class="book-name">Livro I</span>
+                    <span class="book-essence">Natureza</span>
+                </button>
+
+                <!-- LIVRO 2 -->
+                <button
+                    class="book book-discovery"
+                    id="book2"
+                    data-theme="theme-discovery"
+                    data-book="2"
+                    aria-label="Livro 2 - Descoberta"
+                    type="button"
+                >
+                    <div class="book-photo">
+  <img src="/images/SaveClip.App_470988700_18257170591281958_1385576293094551293_n.jpg" alt="" srcset="">                    </div>
+                    <div class="book-glow"></div>
+                    <span class="book-name">Livro II</span>
+                    <span class="book-essence">Descoberta</span>
+                </button>
+
+                <!-- LIVRO 3 -->
+                <button
+                    class="book book-peace"
+                    id="book3"
+                    data-theme="theme-peace"
+                    data-book="3"
+                    aria-label="Livro 3 - Paz"
+                    type="button"
+                >
+                    <div class="book-photo">
+  <img src="/images/mar.jpg" alt="" srcset="">                    </div>
+                    <div class="book-glow"></div>
+                    <span class="book-name">Livro III</span>
+                    <span class="book-essence">Paz</span>
+                </button>
+
+                <!-- LIVRO 4 SECRETO -->
+                <button
+                    class="book book-secret hidden-book is-locked"
+                    id="book4"
+                    data-theme="theme-secret"
+                    data-book="4"
+                    aria-label="Livro 4 - Segredo"
+                    type="button"
+                >
+                
+                    <div class="book-glow"></div>
+                    <span class="book-name">Livro IV</span>
+                    <span class="book-essence">Segredo</span>
+                </button>
+            </div>
+        </section>
+
+        <!--
+        ======================================================================
+        MENSAGEM CINEMATOGRÁFICA DO LIVRO 4
+        ======================================================================
+        Aparece quando os 3 primeiros livros forem concluídos.
+        ======================================================================
+        -->
+        <div class="secret-reveal-message" id="secretRevealMessage">
+            <div class="secret-reveal-glow"></div>
+            <p class="secret-reveal-subtitle">Algo mudou na estante</p>
+            <h2 class="secret-reveal-title">Um novo livro despertou.</h2>
+        </div>
+
+        <!--
+        ======================================================================
+        BOTÃO DE RESET PARA TESTE
+        ======================================================================
+        Depois, quando o presente estiver pronto, você pode remover.
+        ======================================================================
+        -->
+        <button id="resetButton" class="reset-btn" type="button">
+            Resetar progresso
+        </button>
+    </main>
+<div class="book-transition-overlay" id="bookTransitionOverlay">
+    <div class="transition-content">
+        <p class="transition-subtitle" id="transitionSubtitle">Preparando universo...</p>
+        <h2 class="transition-title" id="transitionTitle">Abrindo livro</h2>
+    </div>
+</div>
+    <!--
+    ==========================================================================
+    ORDEM DOS SCRIPTS É IMPORTANTE
+    ==========================================================================
+    1. progress.js      -> controla progresso e desbloqueios
+    2. transitions.js   -> controla transições visuais entre páginas
+    3. script.js        -> controla comportamento da estante
+    ==========================================================================
+    -->
+    <script src="/js/progress.js"></script>
+    <script src="/js/transition.js"></script>
+    <script src="/js/script.js"></script>
+</body>
+</html>
